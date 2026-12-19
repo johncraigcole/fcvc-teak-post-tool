@@ -1039,6 +1039,9 @@ function updateCaption() {
   const note = config.labels?.livestreamNote ? ` ${config.labels.livestreamNote}` : '';
   const url = f.streamUrl || config.labels?.youtubeUrl, where = url ? ` at ${url}` : '';
   let text = tplText.replace(/\[Stream\]\s*/g, `Can't make it? Watch live${where}${note}! `);
+  // The live scores link stands in as its own sentence until the sponsor sentences are dealt with
+  // (the dots in the address would otherwise split it up)
+  text = text.replace(/\[Scoring\]\s*/g, '\u0001. ');
   // No sponsor: drop the sentences that mention one. A sponsor without a tier: drop the tier word.
   const dropSponsor = (t) => (t.match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g) || []).filter((x) => !/\[(Sponsor|Tier)\]/.test(x)).join('');
   if (!sp) {
@@ -1047,6 +1050,9 @@ function updateCaption() {
     if (!text.replace(/\[Hashtags\]|#\S+/g, '').trim()) text = list.find((c) => !/\[(Sponsor|Tier)\]/.test(c)) || text;
   }
   else if (!f.tyTier && !sp.tier) text = text.replace(/\[Tier\]\s*/g, '');
+  // Live scores link, on its own line so the address isn't run into the next sentence
+  const scoring = config.labels?.scoringUrl;
+  text = text.replace(/\s*\u0001\.\s*/g, scoring ? `\n\nFollow the live score: ${scoring}\n\n` : ' ');
   // Blank details stay as [Placeholder] so it's obvious what still needs filling in.
   $('#caption').value = text
     .replace(/\[(\w+)\]/g, (m, k) => (values[k] ? values[k] : m))

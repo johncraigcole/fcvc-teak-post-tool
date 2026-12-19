@@ -31,7 +31,8 @@
     "youtubeUrl": "www.youtube.com/@FCVCTEAK",
     "youtubeNote": "(link in bio)",
     "livestreamNote": "(signal strength permitting)",
-    "tournamentStream": "WATCH LIVE ON YOUTUBE.COM/@FCVCTEAK"
+    "tournamentStream": "WATCH LIVE ON YOUTUBE.COM/@FCVCTEAK",
+    "scoringUrl": "https://sideoutcam.com/live/fcvc-teak-16u-boys-2026-2027"
   },
 
   "tournamentBackdrop": {
@@ -71,8 +72,8 @@
       "Say hello to the people behind TEAK 16U. [Hashtags]"
     ],
     "next-game": [
-      "Next up: [Opponent] at [Time]. Come cheer us on! [Stream] Presenting sponsor: [Sponsor]. [Hashtags] #[Sport]",
-      "Game day is coming! TEAK vs [Opponent] at [Time]. [Stream] [Hashtags]"
+      "Next up: [Opponent] at [Time]. Come cheer us on! [Stream] [Scoring] Presenting sponsor: [Sponsor]. [Hashtags] #[Sport]",
+      "Game day is coming! TEAK vs [Opponent] at [Time]. [Stream] [Scoring] [Hashtags]"
     ],
     "game-result": [
       "Final vs [Opponent]: [Score] ([Sets]). So proud of this team! [Hashtags] #[Sport]",
@@ -83,8 +84,8 @@
       "What a weekend at [Headline]. [Placing] finish! [Hashtags]"
     ],
     "tournament-preview": [
-      "Tournament time! We're heading to [Headline] on [Date] at [Time], [Venue]. Come cheer us on! Can't make it? Watch live on YouTube (signal strength permitting)! Thanks to [Sponsor] for the support. [Hashtags] #[Sport]",
-      "Next stop: [Headline]. [Date] · [Time] · [Venue]. Watch live on YouTube (signal strength permitting). Let's go TEAK! [Hashtags]"
+      "Tournament time! We're heading to [Headline] on [Date] at [Time], [Venue]. Come cheer us on! Can't make it? Watch live on YouTube (signal strength permitting)! [Scoring] Thanks to [Sponsor] for the support. [Hashtags] #[Sport]",
+      "Next stop: [Headline]. [Date] · [Time] · [Venue]. Watch live on YouTube (signal strength permitting). [Scoring] Let's go TEAK! [Hashtags]"
     ],
     "thank-you": [
       "A huge thank you to [Sponsor], our [Tier] sponsor, for supporting TEAK 16U this season! [Hashtags] #[Sport]",
