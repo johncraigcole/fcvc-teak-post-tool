@@ -46,6 +46,16 @@ Wait a minute or two, then open the app, refresh the page and pick **Upcoming To
 
 If the app says `teams.json has a formatting mistake`, there's usually a missing or extra comma or quote mark. Compare it carefully with the example above.
 
+## A team with no logo
+
+If you can't find a team's logo, skip Step 1 and leave `"logo"` out of its line in `teams.json`. The app draws a plain badge with the club name over the team name instead (e.g. CHINGUACOUSY / TIMBERWOLVES):
+
+```json
+{"name": "Chinguacousy Timberwolves", "club": "Chinguacousy", "team": "Timberwolves", "active": true}
+```
+
+If you find the logo later, upload it (Step 1) and add the `"logo"` part to the line.
+
 ## Logo circle colour
 
 Logos sit in **white circles** by default, and volunteers can change all the circles on a post under **Logo circle background**. If one team's logo needs a different colour (e.g. a white logo that disappears on white), set it for that team with `"background"`: `"transparent"`, or a colour code like `"#0A0A0A"` (black):

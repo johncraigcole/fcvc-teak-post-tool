@@ -1,7 +1,7 @@
 // Club Post Maker: everything runs in the browser. Photos are read from the device,
 // drawn onto a canvas and saved back to the device. Nothing is ever uploaded.
 
-import { FORMATS, TEMPLATES, MAX_ZOOM, drawPost, drawGuides, defaultCrop, clampCrop, panCrop, loadLogo, logoFromFile, blobToImage } from './render.js';
+import { FORMATS, TEMPLATES, MAX_ZOOM, drawPost, drawGuides, defaultCrop, clampCrop, panCrop, loadLogo, logoFromFile, blobToImage, nameBadge } from './render.js';
 import { makeZip } from './zip.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -52,7 +52,7 @@ async function init() {
   }
   sponsors = sponsors.filter((sp) => sp && sp.name && sp.active !== false);
   // The shared team logo library is optional: without teams.json the slots still take logos from the device
-  try { teamList = (await getJSON('teams.json')).filter((t) => t && t.name && t.logo && t.active !== false); }
+  try { teamList = (await getJSON('teams.json')).filter((t) => t && t.name && t.active !== false); }
   catch (e) {
     // A typo in teams.json should be noticed; a missing file just means no saved teams
     if (/formatting mistake/.test(e.message)) setTimeout(() => toast('teams.json has a formatting mistake, so saved teams are hidden.'), 500);
@@ -461,11 +461,21 @@ function renderTeams() {
 
 // Saved teams: tap one to put it in the next empty slot, tap again to take it out.
 const teamLogos = new Map();   // name -> Promise of the trimmed logo
+// A saved team's logo; a team with no "logo" in teams.json gets a name badge instead
+function teamLogo(team) {
+  if (!teamLogos.has(team.name)) teamLogos.set(team.name, team.logo ? loadLogo(team.logo) : nameBadge(team, config));
+  return teamLogos.get(team.name);
+}
+const teamThumb = (team, asset) => team.logo || asset.img.toDataURL('image/png');
 function buildTeamLibrary() {
   const box = $('#teamLibrary');
   $('#teamLibraryWrap').hidden = !teamList.length;
   box.innerHTML = teamList.map((t) => `<button type="button" data-name="${esc(t.name)}" aria-pressed="false">`
-    + `<img src="${esc(t.logo)}" alt="" loading="lazy"><span>${esc(t.name)}</span></button>`).join('');
+    + `<img src="${esc(t.logo || '')}" alt="" loading="lazy"><span>${esc(t.name)}</span></button>`).join('');
+  // Teams without a logo file: show their name badge once it's drawn
+  teamList.forEach((t, k) => {
+    if (!t.logo) teamLogo(t).then((a) => { box.querySelectorAll('img')[k].src = teamThumb(t, a); }).catch(() => {});
+  });
   box.querySelectorAll('button').forEach((b, k) => {
     b.onclick = async () => {
       const team = teamList[k];
@@ -475,10 +485,9 @@ function buildTeamLibrary() {
         const at = state.teams.indexOf(null);
         if (at < 0) return toast('All 8 slots are full. Remove a team first.');
         state.teams[at] = { pending: true, name: team.name };   // hold the slot while the logo loads
-        if (!teamLogos.has(team.name)) teamLogos.set(team.name, loadLogo(team.logo));
         try {
-          const asset = await teamLogos.get(team.name);
-          state.teams[at] = { asset, thumb: team.logo, name: team.name, bg: team.background };
+          const asset = await teamLogo(team);
+          state.teams[at] = { asset, thumb: teamThumb(team, asset), name: team.name, bg: team.background };
         } catch (e) {
           teamLogos.delete(team.name);
           state.teams[at] = null;
@@ -517,11 +526,10 @@ async function matchOpponent() {
   const team = name && teamList.find((t) => t.name.toLowerCase() === name);
   if (!team) { state.oppSaved = null; return renderOpponent(); }
   if (state.oppSaved?.name === team.name) return;
-  if (!teamLogos.has(team.name)) teamLogos.set(team.name, loadLogo(team.logo));
   try {
-    const asset = await teamLogos.get(team.name);
+    const asset = await teamLogo(team);
     // Only if the opponent is still this team once the logo has loaded
-    if (state.fields.opponent.toLowerCase() === name) state.oppSaved = { asset, thumb: team.logo, bg: team.background, name: team.name };
+    if (state.fields.opponent.toLowerCase() === name) state.oppSaved = { asset, thumb: teamThumb(team, asset), bg: team.background, name: team.name };
   } catch {
     teamLogos.delete(team.name);
   }

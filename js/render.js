@@ -454,7 +454,8 @@ function teamCircle(ctx, L, a, cx, cy, rad, bg, name = '') {
   ctx.strokeStyle = brand.colors.accent;
   ctx.lineWidth = 3 * s;
   ctx.stroke();
-  const fit = fitBox(a, rad * 1.36, rad * 1.36);
+  // Wide, short logos (e.g. a name badge) can use more of the circle's width
+  const fit = a.w / a.h > 2.2 ? fitBox(a, rad * 1.72, rad * 0.8) : fitBox(a, rad * 1.36, rad * 1.36);
   ctx.drawImage(a.img, cx - fit.w / 2, cy - fit.h / 2, fit.w, fit.h);
   ctx.restore();
 }
@@ -1203,13 +1204,44 @@ export async function loadLogo(url) {
   return { ...logo, warnings };
 }
 
+// Stand-in logo for a saved team with no logo file: the club name small over the team name big
+// (e.g. CHINGUACOUSY / TIMBERWOLVES) in dark lettering with a white edge, so it reads on any
+// circle colour. The team circle frames it like any other logo.
+export async function nameBadge(team, brand) {
+  const body = `"${brand.fonts.body}", ${FALLBACK.body}`;
+  try { await document.fonts.load(`600 100px "${brand.fonts.body}"`); } catch {}
+  const W = 1000, c = document.createElement('canvas'), ctx = c.getContext('2d');
+  const club = (team.club && team.team ? team.club : '').toUpperCase();
+  const name = (team.club && team.team ? team.team : team.name).toUpperCase();
+  const fit = (t, max) => {
+    ctx.font = `600 ${max}px ${body}`;
+    return Math.min(max, Math.floor(max * (W - 40) / ctx.measureText(t).width));
+  };
+  const big = fit(name, 260), small = club ? Math.min(fit(club, 160), Math.round(big * 0.62)) : 0;
+  const gap = small ? Math.round(big * 0.3) : 0, pad = 20;
+  c.width = W; c.height = Math.round(pad * 2 + small + gap + big * 1.05);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  const line = (t, size, y) => {
+    ctx.font = `600 ${size}px ${body}`;
+    ctx.lineWidth = Math.max(6, size * 0.12); ctx.strokeStyle = '#FFFFFF'; ctx.strokeText(t, W / 2, y);
+    ctx.fillStyle = '#1C1C1C'; ctx.fillText(t, W / 2, y);
+  };
+  if (small) {
+    line(club, small, pad + small * 0.85);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(W * 0.3 - 4, pad + small + gap / 2 - 7, W * 0.4 + 8, 14);
+    ctx.fillStyle = '#1C1C1C'; ctx.fillRect(W * 0.3, pad + small + gap / 2 - 3, W * 0.4, 6);
+  }
+  line(name, big, pad + small + gap + big * 0.85);
+  return { ...trimLogo(c), warnings: [] };
+}
+
 // A logo picked from the device (e.g. another team's), trimmed the same way.
 export async function logoFromFile(file) {
   return trimLogo(await blobToImage(file));
 }
 
 function trimLogo(img) {
-  const iw = img.naturalWidth, ih = img.naturalHeight;
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;   // an <img> or a canvas
   const c = document.createElement('canvas');
   c.width = iw; c.height = ih;
   const ctx = c.getContext('2d', { willReadFrequently: true });

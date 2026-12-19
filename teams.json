@@ -1,6 +1,11 @@
 [
+  {"name": "41SX Warriors", "club": "41SX", "team": "Warriors", "logo": "logos/teams/41sx-warriors.png", "active": true},
+  {"name": "6UP Mayhem", "club": "6UP", "team": "Mayhem", "logo": "logos/teams/6up-mayhem.png", "active": true},
+  {"name": "Barrie Elites Bombers", "club": "Barrie Elites", "team": "Bombers", "logo": "logos/teams/barrie-elites-bombers.png", "active": true},
+  {"name": "Caspian Knights", "club": "Caspian", "team": "Knights", "logo": "logos/teams/caspian-knights.png", "active": true},
   {"name": "Chatham Ballhawks Breakout", "club": "Chatham Ballhawks", "team": "Breakout", "logo": "logos/teams/chatham-ballhawks-breakout.png", "active": true},
   {"name": "Chatham Ballhawks Climb", "club": "Chatham Ballhawks", "team": "Climb", "logo": "logos/teams/chatham-ballhawks-climb.png", "active": true},
+  {"name": "Chinguacousy Timberwolves", "club": "Chinguacousy", "team": "Timberwolves", "active": true},
   {"name": "Jr Gryphons Chaos", "club": "Jr Gryphons", "team": "Chaos", "logo": "logos/teams/jr-gryphons-chaos.png", "active": true},
   {"name": "KW Preds Altius Rise", "club": "KW Preds Altius", "team": "Rise", "logo": "logos/teams/kw-preds-altius-rise.png", "active": true},
   {"name": "KW Preds Bushido Onyx", "club": "KW Preds Bushido", "team": "Onyx", "logo": "logos/teams/kw-preds-bushido-onyx.png", "active": true, "background": "#0A0A0A"},
@@ -13,5 +18,6 @@
   {"name": "Scorpions Zenith", "club": "Scorpions", "team": "Zenith", "logo": "logos/teams/scorpions-zenith.png", "active": true},
   {"name": "Sky Volley PJ", "club": "Sky Volley", "team": "PJ", "logo": "logos/teams/sky-volley-pj.png", "active": true},
   {"name": "St. Thomas Express Ignite", "club": "St. Thomas Express", "team": "Ignite", "logo": "logos/teams/st-thomas-express-ignite.png", "active": true},
+  {"name": "Tempo Pulse", "club": "Tempo", "team": "Pulse", "logo": "logos/teams/tempo-pulse.png", "active": true},
   {"name": "Waterloo Tigers Attack", "club": "Waterloo Tigers", "team": "Attack", "logo": "logos/teams/waterloo-tigers-attack.png", "active": true}
 ]
